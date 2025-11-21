@@ -1,0 +1,119 @@
+<!DOCTYPE HTML>
+<html xmlns:sec="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kategóriák - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" th:href="@{/css/kategoriak.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+</head>
+<body class="is-preload">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+            <h2>NET PIZZÉRIA</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/register}">Regisztráció</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Bejelentkezés</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenet}">Üzenetek</a>
+            </li>
+
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Kilépés
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CATEGORIES SECTION -->
+<section class="categories-section">
+    <div class="container">
+        <div class="categories-header">
+            <h1>📊 Pizza Kategóriák és Árak</h1>
+            <p>Válassz a különböző kategóriák közül!</p>
+        </div>
+
+        <div class="price-range-info">
+            <h3>💰 Árszint információk</h3>
+            <p>Összes kategória: <strong th:text="${kategoriak.size()}">0</strong> db</p>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card" th:each="kategoria : ${kategoriak}">
+                <div class="category-icon">🍕</div>
+
+                <div class="category-name" th:text="${kategoria.nev}">
+                    Kategória neve
+                </div>
+
+                <div class="category-price">
+                    <span th:text="${kategoria.ar}">1490</span> Ft
+                </div>
+
+                <div class="category-description">
+                    Ez a kategória tartalmazza a <span th:text="${kategoria.nev}">kategória</span> pizzákat.
+                    Fedezd fel a választékot!
+                </div>
+
+                <a th:href="@{/pizzak(kategoria=${kategoria.nev})}" class="view-pizzas-btn">
+                    Pizzák megtekintése →
+                </a>
+            </div>
+        </div>
+
+        <!-- VISSZATÉRÉS GOMB -->
+        <div style="text-align: center; margin-top: 50px;">
+            <a th:href="@{/pizzak}" class="view-pizzas-btn" style="font-size: 1.1em;">
+                ← Vissza az összes pizzához
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script th:src="@{/js/jquery.min.js}"></script>
+<script th:src="@{/js/jquery.scrollex.min.js}"></script>
+<script th:src="@{/js/browser.min.js}"></script>
+<script th:src="@{/js/breakpoints.min.js}"></script>
+<script th:src="@{/js/util.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE HTML>
+<html xmlns:sec="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Statisztikák - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+   <link rel="stylesheet" th:href="@{/css/diagram.css}"> -->
+    <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body class="is-preload">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+            <h2>NET PIZZÉRIA</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/register}">Regisztráció</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Bejelentkezés</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenet}">Üzenetek</a></li>
+
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin</a>
+            </li>
+
+            <li>
+                <a th:href="@{/diagram}">Statisztikák</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Kilépés
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO SZEKCIÓ -->
+<section class="diagram-hero">
+    <div class="container">
+        <h1>📊 Statisztikák és Diagramok</h1>
+    </div>
+</section>
+
+<!-- DIAGRAM SZEKCIÓ -->
+<section class="diagram-section">
+    <div class="container">
+
+        <!-- STATISZTIKA KÁRTYÁK -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <span class="stat-number" th:text="${osszesPizza}">0</span>
+                <div class="stat-label">Összes Pizza</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" th:text="${osszesKategoria}">0</span>
+                <div class="stat-label">Kategóriák</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" th:text="${osszesRendeles}">0</span>
+                <div class="stat-label">Rendelések</div>
+            </div>
+        </div>
+
+        <!-- DIAGRAMOK -->
+        <div class="chart-grid">
+
+            <!-- PIZZÁK KATEGÓRIÁNKÉNT -->
+            <div class="chart-container">
+                <h2><i class="fas fa-chart-bar"></i> Pizzák kategóriánként</h2>
+                <div class="chart-wrapper">
+                    <canvas id="kategoriaChart"></canvas>
+                </div>
+            </div>
+
+            <!-- VEGETÁRIÁNUS VS HÚSOS -->
+            <div class="chart-container">
+                <h2><i class="fas fa-chart-pie"></i> Vegetáriánus vs Húsos</h2>
+                <div class="chart-wrapper">
+                    <canvas id="vegetarianusChart"></canvas>
+                </div>
+            </div>
+
+            <!-- KATEGÓRIÁK ÁRAK SZERINT -->
+            <div class="chart-container">
+                <h2><i class="fas fa-money-bill-wave"></i> Kategóriák árak szerint</h2>
+                <div class="chart-wrapper">
+                    <canvas id="arakChart"></canvas>
+                </div>
+            </div>
+
+            <!-- LEGNÉPSZERŰBB PIZZÁK -->
+            <div class="chart-container">
+                <h2><i class="fas fa-star"></i> Top 5 Legnépszerűbb Pizza</h2>
+                <div class="chart-wrapper">
+                    <canvas id="nepszeruChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Színpaletta
+    const colors = {
+        red: 'rgb(201, 42, 42)',
+        darkRed: 'rgb(166, 30, 30)',
+        green: 'rgb(76, 175, 80)',
+        orange: 'rgb(255, 152, 0)',
+        blue: 'rgb(33, 150, 243)',
+        purple: 'rgb(156, 39, 176)'
+    };
+
+    // 1. PIZZÁK KATEGÓRIÁNKÉNT
+    fetch('/ISJ64P-gy/api/diagram/pizzak-kategoriaval')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('kategoriaChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Array.from(data.labels),
+                    datasets: [{
+                        label: 'Pizzák száma',
+                        data: Array.from(data.data),
+                        backgroundColor: colors.red,
+                        borderColor: colors.darkRed,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+    // 2. VEGETÁRIÁNUS VS HÚSOS
+    fetch('/ISJ64P-gy/api/diagram/vegetarianus-arany')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('vegetarianusChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.data,
+                        backgroundColor: [colors.green, colors.red],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+
+    // 3. KATEGÓRIÁK ÁRAK SZERINT
+    fetch('/ISJ64P-gy/api/diagram/kategoriak-arak')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('arakChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Ár (Ft)',
+                        data: data.data,
+                        backgroundColor: colors.orange,
+                        borderColor: colors.red,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+
+    // 4. LEGNÉPSZERŰBB PIZZÁK
+    fetch('/ISJ64P-gy/api/diagram/nepszeru-pizzak')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('nepszeruChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Rendelések száma',
+                        data: data.data,
+                        backgroundColor: colors.blue,
+                        borderColor: colors.purple,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+</script>
+
+</body>
+</html>

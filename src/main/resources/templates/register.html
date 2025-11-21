@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regisztráció - Pizza</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="register-container">
+    <h2>Regisztráció</h2>
+
+    <!-- Hiba üzenet -->
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form th:action="@{/register}" method="post">
+        <div class="form-group">
+            <label for="username">Felhasználónév:</label>
+            <input type="text" id="username" name="username" required minlength="3">
+            <small>Minimum 3 karakter</small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email cím:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Jelszó:</label>
+            <input type="password" id="password" name="password" required minlength="6">
+            <small>Minimum 6 karakter</small>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Jelszó megerősítése:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Regisztráció</button>
+    </form>
+
+    <p class="login-link">
+        Van már fiókod? <a th:href="@{/login}">Jelentkezz be itt!</a>
+    </p>
+</div>
+</body>
+</html>

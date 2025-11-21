@@ -1,0 +1,99 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pizza Form - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" th:href="@{/css/pizzaform.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+</head>
+<body>
+
+<div class="form-container">
+    <h1>
+        <span th:if="${edit != null}">✏️ Pizza Módosítása</span>
+        <span th:unless="${edit != null}">➕ Új Pizza Hozzáadása</span>
+    </h1>
+
+    <div th:if="${error}" class="alert" th:text="${error}"></div>
+
+    <!-- ÚJ PIZZA FORM -->
+    <form th:if="${edit == null}" th:action="@{/crud/save}" method="post">
+        <div class="form-group">
+            <label for="nev">Pizza Neve *</label>
+            <input type="text" id="nev" name="nev"
+                   required
+                   placeholder="pl. Margherita">
+        </div>
+
+        <div class="form-group">
+            <label for="kategorianev">Kategória *</label>
+            <select id="kategorianev" name="kategorianev" required>
+                <option value="">Válassz kategóriát</option>
+                <option th:each="kat : ${kategoriak}"
+                        th:value="${kat.nev}"
+                        th:text="${kat.nev}">
+                    Kategória
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="vegetarianus" name="vegetarianus">
+                <label for="vegetarianus" style="margin: 0;">🌱 Vegetáriánus pizza</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">➕ Hozzáadás</button>
+
+        <a th:href="@{/crud}" class="btn btn-secondary" style="text-decoration: none; display: block; text-align: center;">
+            ❌ Mégse
+        </a>
+    </form>
+
+    <!-- MÓDOSÍTÁS FORM -->
+    <form th:if="${edit != null}" th:action="@{/crud/update/{nev}(nev=${pizza.nev})}" method="post">
+        <div class="form-group">
+            <label for="nev2">Pizza Neve *</label>
+            <input type="text" id="nev2" name="nev"
+                   th:value="${pizza.nev}"
+                   required
+                   placeholder="pl. Margherita"
+                   readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="kategorianev2">Kategória *</label>
+            <select id="kategorianev2" name="kategorianev" required>
+                <option value="">Válassz kategóriát</option>
+                <option th:each="kat : ${kategoriak}"
+                        th:value="${kat.nev}"
+                        th:text="${kat.nev}"
+                        th:selected="${pizza.kategorianev == kat.nev}">
+                    Kategória
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="vegetarianus2" name="vegetarianus"
+                       th:checked="${pizza.vegetarianus}">
+                <label for="vegetarianus2" style="margin: 0;">🌱 Vegetáriánus pizza</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">💾 Mentés</button>
+
+        <a th:href="@{/crud}" class="btn btn-secondary" style="text-decoration: none; display: block; text-align: center;">
+            ❌ Mégse
+        </a>
+    </form>
+</div>
+
+</body>
+</html>

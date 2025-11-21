@@ -1,0 +1,202 @@
+<!DOCTYPE HTML>
+<html xmlns:sec="http://www.w3.org/1999/xhtml">
+	<head>
+        <title th:text="${pizzeriaNev}">Net Pizzéria</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" th:href="@{/css/main.css}" />
+        <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+        <link rel="stylesheet" th:href="@{/css/logout.css}">
+        <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                <h2>NET PIZZÉRIA</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Főoldal</a></li>
+                <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+                <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+                <!-- Ha NEM bejelentkezett -->
+                <li sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/register}">Regisztráció</a>
+                </li>
+                <li sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}">Bejelentkezés</a>
+                </li>
+
+                <!-- Ha bejelentkezett -->
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{/uzenet}">Üzenetek</a>
+                </li>
+
+                <!-- Ha ADMIN -->
+                <li sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin}">Admin</a>
+                </li>
+
+                <li>
+                    <a th:href="@{/diagram}">Statisztikák</a>
+                </li>
+
+                <!-- Kijelentkezés -->
+                <li sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" style="display: inline;">
+                        <button type="submit" class="btn-logout">
+                            <i class="fas fa-sign-out-alt"></i> Kilépés
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SZEKCIÓ -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Üdvözlünk a Net Pizzériában!</h1>
+            <p class="hero-subtitle">🍕 Éjjel-nappal nyitva | 📱 SMS rendelés | 🚚 Gyors kiszállítás</p>
+            <p class="hero-description" th:text="${leiras}">Óriási választék, gyors kiszállítás, minőségi alapanyagok!</p>
+            <div class="hero-buttons">
+                <a href="/pizzak" class="btn btn-primary">Pizzáink megtekintése</a>
+                <a href="/kapcsolat" class="btn btn-secondary">Rendelés leadása</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MIÉRT MI? SZEKCIÓ -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Miért a Net Pizzéria?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img th:src="@{/images/pizzaslice.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                    <h3>Óriási választék</h3>
+                    <p>Több tucat pizza közül választhatsz, vegetáriánus opciókkal is!</p>
+                    <p class="pizza_count">Jelenleg <strong th:text="${pizzakSzama}">0</strong> féle pizzánk van!</p>
+                </div>
+                <div class="feature-card">
+                    <img th:src="@{/images/notification.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                    <h3>SMS rendelés</h3>
+                    <p>Egyszerűen küldd el SMS-ben a rendelésed, mi pedig kiszállítjuk!</p>
+                </div>
+                <div class="feature-card">
+                    <img th:src="@{/images/clock.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                    <h3>0-24 nyitva</h3>
+                    <p>Éjjel-nappal nyitva tartunk, bármikor rendelhetsz!</p>
+                </div>
+                <div class="feature-card">
+                    <img th:src="@{/images/delivery-bike.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                    <h3>Gyors kiszállítás</h3>
+                    <p>30 percen belül nálad a forró pizza!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGNÉPSZERŰBB PIZZÁK SZEKCIÓ -->
+    <section class="popular-pizzas">
+        <div class="container">
+            <h2>LEGNÉPSZERŰBB PIZZÁINK</h2>
+
+            <div class="pizza-grid">
+                <!-- 1. Áfonyás -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img th:src="@{/images/afonyas.jpg}" alt="Áfonyás">
+                    </div>
+                    <div class="pizza-content">
+                        <h3>ÁFONYÁS PIZZA</h3>
+                        <p>Különleges áfonyás pizza nutellával</p>
+                        <div class="pizza-price">1790 Ft</div>
+                    </div>
+                </div>
+
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img th:src="@{/images/barbecue.jpg}" alt="Barbecue">
+                    </div>
+                    <div class="pizza-content">
+                        <h3>BARBECUE PIZZA</h3>
+                        <p>Füstölt húsok BBQ szósszal</p>
+                        <div class="pizza-price">1890 Ft</div>
+                    </div>
+                </div>
+
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img th:src="@{/images/country.jpg}" alt="Country">
+                    </div>
+                    <div class="pizza-content">
+                        <h3>COUNTRY PIZZA</h3>
+                        <p>Falusi pizza grillezett zöldségekkel</p>
+                        <div class="pizza-price">1690 Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizzák megtekintése gomb -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a th:href="@{/pizzak}" class="btn btn-primary btn-large">
+                    Összes pizzánk megtekintése →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NYITVATARTÁS -->
+    <section class="opening-hours">
+        <div class="container">
+            <div class="hours-content">
+                <div class="hours-text">
+                    <h2>Nyitvatartás</h2>
+                    <p>
+                        <img th:src="@{/images/open.png}" alt="Open Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                        <strong>Hétfő - Vasárnap:</strong> 0-24
+                    </p>
+                    <p>
+                        <img th:src="@{/images/conversation.png}" alt="Conversation Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                        <strong>Telefon:</strong> +36 30 123 4567
+                    </p>
+                    <p>
+                        <img th:src="@{/images/location-pin.png}" alt="Location-Pin Logo" style="height: 45px; width: auto; margin-right: 10px;">
+                        <strong>Cím:</strong> Budapest, Pizza utca 42.
+                    </p>
+                </div>
+                <div class="hours-image">
+                    <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=500" alt="Pizza készítés">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+		<!-- Scripts -->
+			<script th:src="@{/js/jquery.min.js}"></script>
+			<script th:src="@{/js/jquery.scrollex.min.js}"></script>
+			<script th:src="@{/js/browser.min.js}"></script>
+			<script th:src="@{/js/breakpoints.min.js}"></script>
+			<script th:src="@{/js/util.js}"></script>
+			<script th:src="@{/js/main.js}"></script>
+
+	</body>
+</html>

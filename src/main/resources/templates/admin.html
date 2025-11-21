@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <title>Admin Panel - Pizza</title>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a th:href="@{/}">🏠 Főoldal</a></li>
+        <li><a th:href="@{/crud}">🔐 Admin Panel</a></li>
+        <li class="nav-right">
+            <span class="username" sec:authentication="name">User</span>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="logout-btn">Kijelentkezés</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>🔐 Admin Panel</h1>
+    <p style="color: #666;">Üdvözöllek az adminisztrációs felületen!</p>
+
+    <div class="alert">
+        <strong>Bejelentkezve mint:</strong> <span sec:authentication="name">User</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Összes felhasználó</h3>
+            <div class="stat-number" th:text="${users.size()}">0</div>
+        </div>
+    </div>
+
+    <h2>📋 Felhasználók listája</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Felhasználónév</th>
+            <th>Email</th>
+            <th>Szerepkör</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.username}">admin</td>
+            <td th:text="${user.email}">admin@pizza.hu</td>
+            <td>
+                <span th:if="${user.role.toString() == 'ADMIN'}" class="badge badge-admin">Admin</span>
+                <span th:if="${user.role.toString() == 'USER'}" class="badge badge-user">User</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

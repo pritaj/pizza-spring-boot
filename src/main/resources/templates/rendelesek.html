@@ -1,0 +1,170 @@
+<!DOCTYPE HTML>
+<html xmlns:sec="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rendelések - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" th:href="@{/css/rendelesek.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+</head>
+<body class="is-preload">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+            <h2>NET PIZZÉRIA</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/register}">Regisztráció</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Bejelentkezés</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenet}">Üzenetek</a>
+            </li>
+
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Kilépés
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ORDERS SECTION -->
+<section class="orders-section">
+    <div class="container">
+        <div class="orders-header">
+            <h1>📦 Rendelések Listája</h1>
+            <p>Összes rendelés időrendben</p>
+        </div>
+
+        <!-- STATISZTIKÁK -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <span class="stat-number" th:text="${rendelesek.size()}">0</span>
+                <div class="stat-label">Összes rendelés</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">🍕</span>
+                <div class="stat-label">Pizza rendelések</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">🚚</span>
+                <div class="stat-label">Kiszállítva</div>
+            </div>
+        </div>
+
+        <!-- RENDELÉSEK TÁBLÁZAT -->
+        <div class="orders-table-container" th:if="${rendelesek.size() > 0}">
+            <h2 style="margin-bottom: 20px; color: #333;">Rendelések részletei</h2>
+
+            <table class="orders-table">
+                <thead>
+                <tr>
+                    <th>Rendelés #</th>
+                    <th>Pizza neve</th>
+                    <th>Darab</th>
+                    <th>Felvétel időpontja</th>
+                    <th>Kiszállítás időpontja</th>
+                    <th>Állapot</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="rendeles : ${rendelesek}">
+                    <td>
+                        <span class="order-id" th:text="'#' + ${rendeles.az}">#1</span>
+                    </td>
+                    <td>
+                        <span class="order-pizza-name" th:text="${rendeles.pizzanev}">Pizza neve</span>
+                    </td>
+                    <td>
+                        <span class="order-quantity" th:text="${rendeles.darab} + ' db'">2 db</span>
+                    </td>
+                    <td>
+                        <div class="order-date">
+                            <span th:text="${#temporals.format(rendeles.felvetel, 'yyyy.MM.dd')}">2024.01.01</span><br>
+                            <small th:text="${#temporals.format(rendeles.felvetel, 'HH:mm')}">12:00</small>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="delivery-date" th:if="${rendeles.kiszallitas != null}">
+                            <span th:text="${#temporals.format(rendeles.kiszallitas, 'yyyy.MM.dd')}">2024.01.01</span><br>
+                            <small th:text="${#temporals.format(rendeles.kiszallitas, 'HH:mm')}">12:30</small>
+                        </div>
+                        <div th:unless="${rendeles.kiszallitas != null}">
+                            <span style="color: #999;">Még nincs kiszállítva</span>
+                        </div>
+                    </td>
+                    <td>
+                            <span th:if="${rendeles.kiszallitas != null}" class="status-badge status-delivered">
+                                ✓ Kiszállítva
+                            </span>
+                        <span th:unless="${rendeles.kiszallitas != null}" class="status-badge status-pending">
+                                ⏳ Folyamatban
+                            </span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- HA NINCS RENDELÉS -->
+        <div class="orders-table-container no-orders" th:if="${rendelesek.size() == 0}">
+            <div class="no-orders-icon">📭</div>
+            <h3>Még nincs rendelés</h3>
+            <p>Jelenleg nem található rendelés az adatbázisban.</p>
+            <a th:href="@{/pizzak}" class="view-pizzas-btn" style="margin-top: 20px;">
+                Pizza rendelése →
+            </a>
+        </div>
+
+        <!-- VISSZATÉRÉS GOMB -->
+        <div style="text-align: center; margin-top: 40px;">
+            <a th:href="@{/pizzak}" class="view-pizzas-btn" style="background: white; color: #4facfe;">
+                ← Vissza a pizzákhoz
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script th:src="@{/js/jquery.min.js}"></script>
+<script th:src="@{/js/jquery.scrollex.min.js}"></script>
+<script th:src="@{/js/browser.min.js}"></script>
+<script th:src="@{/js/breakpoints.min.js}"></script>
+<script th:src="@{/js/util.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

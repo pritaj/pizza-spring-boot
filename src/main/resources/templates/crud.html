@@ -1,0 +1,67 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Pizza CRUD - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" th:href="@{/css/pizzacrud.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/order-food.png}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🍕 Pizza Kezelés</h1>
+    </div>
+
+    <!-- Sikeres/Hiba üzenetek -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <!-- Új pizza hozzáadása gomb -->
+    <div class="top-actions">
+        <a th:href="@{/crud/new}" class="btn btn-primary">➕ Új Pizza Hozzáadása</a>
+        <a th:href="@{/}" class="btn btn-warning">🏠 Vissza a Főoldalra</a>
+    </div>
+
+    <!-- Pizza táblázat -->
+    <div class="pizza-table">
+        <table>
+            <thead>
+            <tr>
+                <th>Pizza Neve</th>
+                <th>Kategória</th>
+                <th>Vegetáriánus</th>
+                <th>Műveletek</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pizza : ${pizzak}">
+                <td><strong th:text="${pizza.nev}">Margherita</strong></td>
+                <td th:text="${pizza.kategorianev}">32 cm</td>
+                <td>
+                    <span th:if="${pizza.vegetarianus}" class="badge badge-veg">🌱 Igen</span>
+                    <span th:unless="${pizza.vegetarianus}" class="badge badge-meat">🥓 Nem</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/crud/edit/{nev}(nev=${pizza.nev})}" class="btn btn-warning">✏️ Módosítás</a>
+
+                        <form th:action="@{/crud/delete/{nev}(nev=${pizza.nev})}" method="post" style="display: inline;"
+                              onsubmit="return confirm('Biztosan törölni szeretnéd ezt a pizzát?');">
+                            <button type="submit" class="btn btn-danger">🗑️ Törlés</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

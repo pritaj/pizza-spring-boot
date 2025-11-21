@@ -1,0 +1,125 @@
+.messages-section {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    min-height: 80vh;
+}
+
+.messages-header {
+    text-align: center;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.messages-header h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.messages-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.message-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.message-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.message-author {
+    display: flex;
+    flex-direction: column;
+}
+
+.message-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+}
+
+.message-email {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.message-date {
+    color: #999;
+    font-size: 0.85em;
+    text-align: right;
+}
+
+.message-subject {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #e91e63;
+    margin-bottom: 10px;
+}
+
+.message-content {
+    color: #555;
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+.no-messages {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.no-messages-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+}
+
+.stats-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 3em;
+    font-weight: bold;
+    color: #e91e63;
+    display: block;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 1.1em;
+}
+
+@media (max-width: 768px) {
+    .message-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .message-date {
+        text-align: left;
+        margin-top: 10px;
+    }
+}

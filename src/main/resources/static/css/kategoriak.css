@@ -1,0 +1,93 @@
+.categories-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    min-height: 80vh;
+}
+
+.categories-header {
+    text-align: center;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.categories-header h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.category-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+
+.category-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.category-name {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.category-price {
+    font-size: 2.5em;
+    color: #e91e63;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.category-description {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+.view-pizzas-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.view-pizzas-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.price-range-info {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    text-align: center;
+    color: white;
+}
+
+.price-range-info h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}

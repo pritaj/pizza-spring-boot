@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Üzenetek - Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/uzenet.css}" />
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+            <h2>NET PIZZÉRIA</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/register}">Regisztráció</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Bejelentkezés</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenet}" class="active">Üzenetek</a>
+            </li>
+
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin</a>
+            </li>
+
+            <li>
+                <a th:href="@{/diagram}">Statisztikák</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Kilépés</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ÜZENETEK SZEKCIÓ -->
+<section class="messages-section">
+    <div class="container">
+        <div class="messages-header">
+            <h1>💌 Beérkezett üzenetek</h1>
+        </div>
+
+        <div class="messages-container">
+            <!-- Statisztika -->
+            <div class="stats-card">
+                <span class="stat-number" th:text="${uzenetek.size()}">0</span>
+                <div class="stat-label">Összes üzenet</div>
+            </div>
+
+            <!-- Üzenetek listája -->
+            <div th:if="${uzenetek.size() > 0}">
+                <div class="message-card" th:each="uzenet : ${uzenetek}">
+                    <div class="message-header">
+                        <div class="message-author">
+                            <span class="message-name" th:text="${uzenet.nev}">Kovács János</span>
+                            <span class="message-email" th:text="${uzenet.email}">kovacs@email.com</span>
+                        </div>
+                        <div class="message-date">
+                            <div th:text="${#temporals.format(uzenet.sentAt, 'yyyy. MM. dd.')}">2024.11.02</div>
+                            <div th:text="${#temporals.format(uzenet.sentAt, 'HH:mm')}">14:30</div>
+                        </div>
+                    </div>
+
+                    <div class="message-subject" th:text="'📋 ' + ${uzenet.targy}">
+                        Tárgy: Pizza rendelés
+                    </div>
+
+                    <div class="message-content" th:text="${uzenet.uzenet}">
+                        Ez az üzenet tartalma...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ha nincs üzenet -->
+            <div class="no-messages" th:if="${uzenetek.size() == 0}">
+                <div class="no-messages-icon">📭</div>
+                <h3>Még nincs üzenet</h3>
+                <p>Jelenleg nem található beérkezett üzenet.</p>
+                <a th:href="@{/kapcsolat}" class="btn btn-primary" style="margin-top: 20px; display: inline-block; padding: 12px 30px; background: #e91e63; color: white; text-decoration: none; border-radius: 25px;">
+                    Üzenet küldése →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml" lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapcsolat - Net Pizzéria</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link rel="stylesheet" th:href="@{/css/pagedesign.css}">
+    <link rel="stylesheet" th:href="@{/css/logout.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img th:src="@{/images/pizzaicon.png}" alt="Pizza Logo" style="height: 45px; width: auto; margin-right: 10px;">
+            <h2>NET PIZZÉRIA</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+
+            <!-- Ha NEM bejelentkezett -->
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/register}">Regisztráció</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Bejelentkezés</a>
+            </li>
+
+            <!-- Ha bejelentkezett -->
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenet}">Üzenetek</a>
+            </li>
+
+            <!-- Ha ADMIN -->
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin</a>
+            </li>
+
+            <li>
+                <a th:href="@{/diagram}">Statisztikák</a>
+            </li>
+
+            <!-- Kijelentkezés -->
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Kilépés
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO BANNER - Kapcsolat -->
+<section class="contact-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <i class="fas fa-envelope"></i> Lépjen kapcsolatba velünk!
+        </h1>
+        <p class="hero-subtitle">
+            Van kérdése? Segítünk! Küldjön nekünk üzenetet, és hamarosan válaszolunk! 🍕
+        </p>
+    </div>
+</section>
+
+<!-- KAPCSOLAT OLDAL -->
+<section class="kapcsolat-section">
+    <div class="container">
+
+        <!-- SIKERES ÜZENET -->
+        <div th:if="${success}" class="alert alert-success animate-fade-in">
+            <i class="fas fa-check-circle"></i>
+            <div>
+                <strong>Sikeres küldés!</strong>
+                <p th:text="${success}">Üzeneted sikeresen elküldtük!</p>
+            </div>
+        </div>
+
+        <!-- HIBA ÜZENET -->
+        <div th:if="${error}" class="alert alert-error animate-fade-in">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+                <strong>Hiba történt!</strong>
+                <p th:text="${error}">Hiba történt az üzenet küldése során!</p>
+            </div>
+        </div>
+
+        <div class="kapcsolat-wrapper">
+            <!-- BAL OLDAL - ŰRLAP -->
+            <div class="contact-form-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-paper-plane"></i> Küldjön üzenetet</h2>
+                    <p>Töltse ki az alábbi űrlapot, és kollégáink hamarosan felveszik Önnel a kapcsolatot!</p>
+                </div>
+
+                <form th:action="@{/kapcsolat}" method="post" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Név *
+                        </label>
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               class="form-control"
+                               required
+                               placeholder="Add meg a neved">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email cím *
+                        </label>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               class="form-control"
+                               required
+                               placeholder="pelda@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">
+                            <i class="fas fa-tag"></i> Tárgy *
+                        </label>
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               class="form-control"
+                               required
+                               placeholder="Miben segíthetünk?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fas fa-comment-dots"></i> Üzenet *
+                        </label>
+                        <textarea id="message"
+                                  name="message"
+                                  class="form-control"
+                                  required
+                                  placeholder="Írd le üzeneted itt... (minimum 10 karakter)"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit btn-large">
+                        <i class="fas fa-paper-plane"></i> Üzenet küldése
+                    </button>
+
+                    <p class="form-note">
+                        <i class="fas fa-info-circle"></i>
+                        A *-gal jelölt mezők kitöltése kötelező
+                    </p>
+                </form>
+            </div>
+
+            <!-- JOBB OLDAL - KAPCSOLAT INFÓK -->
+            <div class="contact-info-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Elérhetőségeink</h2>
+                    <p>Keressen minket bizalommal az alábbi elérhetőségeken!</p>
+                </div>
+
+                <div class="info-cards">
+                    <!-- CÍM -->
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Cím</h3>
+                            <p>6000 Kecskemét<br>Pizza utca 42.</p>
+                            <a href="https://maps.google.com" target="_blank" class="info-link">
+                                <i class="fas fa-external-link-alt"></i> Útvonalterv
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- TELEFON -->
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Telefon</h3>
+                            <p><a href="tel:+36301234567">+36 30 123 4567</a></p>
+                            <p class="info-note">Hívható: 0-24</p>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p><a href="mailto:info@netpizzeria.hu">info@netpizzeria.hu</a></p>
+                            <p class="info-note">24 órán belül válaszolunk</p>
+                        </div>
+                    </div>
+
+                    <!-- NYITVATARTÁS -->
+                    <div class="info-card highlight">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Nyitvatartás</h3>
+                            <p><strong>Hétfő - Vasárnap</strong></p>
+                            <p class="big-text">00:00 - 24:00</p>
+                            <p class="info-note">🍕 Éjjel-nappal nyitva!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOCIAL MEDIA -->
+                <div class="social-section">
+                    <h3>Kövessen minket!</h3>
+                    <div class="social-buttons">
+                        <a href="#" class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="social-btn instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#" class="social-btn twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- GYIK -->
+                <div class="faq-box">
+                    <h3><i class="fas fa-question-circle"></i> Gyakori kérdések</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Minimum rendelési érték: 2000 Ft</li>
+                        <li><i class="fas fa-check"></i> Szállítási idő: 30-45 perc</li>
+                        <li><i class="fas fa-check"></i> Fizetés: készpénz vagy kártya</li>
+                        <li><i class="fas fa-check"></i> Ingyen szállítás 5000 Ft felett</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TÉRKÉP SZEKCIÓ (Opcionális) -->
+<section class="map-section">
+    <div class="container">
+        <h2 class="section-title">
+            <i class="fas fa-map"></i> Találjon meg minket!
+        </h2>
+        <div class="map-container">
+            <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d43253.98653087401!2d19.64687!3d46.90651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4743da862939da47%3A0x400c4290c1e1460!2zS2Vjc2tlbcOpdA!5e0!3m2!1shu!2shu!4v1234567890"
+                    width="100%"
+                    height="450"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Net Pizzéria</h3>
+                <p>A legjobb pizza a városban! 🍕</p>
+            </div>
+            <div class="footer-section">
+                <h4>Gyors linkek</h4>
+                <ul>
+                    <li><a th:href="@{/}">Főoldal</a></li>
+                    <li><a th:href="@{/pizzak}">Pizzáink</a></li>
+                    <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Elérhetőség</h4>
+                <p><i class="fas fa-phone"></i> +36 30 123 4567</p>
+                <p><i class="fas fa-envelope"></i> info@netpizzeria.hu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Net Pizzéria - Minden jog fenntartva</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
